@@ -424,6 +424,10 @@
   --service-row-gap-phone: var(--space-lg);
   --service-title-offset-phone: 0.125rem;
   --service-media-max-phone: 36rem;
+  /* A portrait photo in the 3:2 frame is backed by a blurred copy of itself. */
+  --service-media-backdrop-blur: 24px;
+  --service-media-backdrop-scale: 1.15;
+  --service-media-backdrop-opacity: 0.85;
 
   /* Work index */
   /* Figma: title 40px under the header, 20px of air before the grid. On a phone
