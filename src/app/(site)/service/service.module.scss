@@ -124,7 +124,17 @@
   overflow: hidden;
 }
 
-.service-row__media img {
+/* `fill` images are absolutely positioned by next/image; the photo sits over
+   its own blurred copy, which is scaled past the frame so the blur's soft
+   edge is clipped by `overflow: hidden` rather than showing paper. */
+.service-row__backdrop {
+  object-fit: cover;
+  filter: blur(var(--service-media-backdrop-blur));
+  opacity: var(--service-media-backdrop-opacity);
+  transform: scale(var(--service-media-backdrop-scale));
+}
+
+.service-row__photo {
   object-fit: contain;
 }
 

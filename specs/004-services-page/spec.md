@@ -51,6 +51,7 @@ A visitor navigates to the services page to see what photography sessions are of
 - **FR-006**: When required services page content is missing or fails validation, the system MUST surface an error instead of rendering fallback or placeholder content.
 - **FR-007**: Service packages MUST render in the order configured in the CMS.
 - **FR-008**: Only service package images visible in the initial viewport MUST be prioritized for immediate loading; images for packages further down the page MUST defer until the visitor scrolls near them.
+- **FR-009**: Every package image MUST sit in a frame of the same 3:2 shape, whether the photograph is portrait or landscape. The photograph MUST keep its own proportions (never cropped); any space it leaves in the frame MUST be filled by a blurred, enlarged copy of the same image, which is decorative and hidden from assistive technology. _(Added after launch: portrait photos previously floated as narrow strips in blank space beside full-bleed landscape ones.)_
 
 ### Key Entities
 

@@ -226,6 +226,20 @@ describe("ServiceExperience", () => {
     ).toBeInTheDocument();
   });
 
+  it("backs each photograph with one decorative copy, hidden from assistive tech", () => {
+    // Portrait and landscape photos share one 3:2 frame; the blurred copy that
+    // fills the gap must not be announced as a second image.
+    const { container } = render(
+      <ServiceExperience content={content} services={services} />,
+    );
+
+    expect(screen.getAllByRole("img")).toHaveLength(services.length);
+
+    const backdrops = container.querySelectorAll('img[aria-hidden="true"]');
+    expect(backdrops).toHaveLength(services.length);
+    backdrops.forEach((img) => expect(img).toHaveAttribute("alt", ""));
+  });
+
   it("renders the page with no packages published rather than failing", () => {
     render(<ServiceExperience content={content} services={[]} />);
 

@@ -76,8 +76,22 @@ export function ServiceExperience({
               <strong>${service.price}</strong>
             </div>
 
+            {/* The frame is 3:2 for every package, but the photographs are a
+                mix of portrait and landscape. The photo keeps its own ratio
+                (contain); a blurred, enlarged copy of the same image fills
+                the rest so every frame reads as one full tile. Same src and
+                sizes, so the browser fetches it once. */}
             <div className={styles["service-row__media"]}>
               <LarahImage
+                className={styles["service-row__backdrop"]}
+                src={service.image}
+                alt=""
+                aria-hidden
+                fill
+                sizes="(max-width: 900px) calc(100vw - 40px), 29vw"
+              />
+              <LarahImage
+                className={styles["service-row__photo"]}
                 src={service.image}
                 alt={service.imageAlt}
                 blurDataURL={service.imageBlurDataURL}
