@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 // never reaches Sanity Studio, whose own theme leaves those selectors alone.
 import "./globals.scss";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Bodoni_Moda, Montserrat } from "next/font/google";
+import { Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { PageTransition } from "@/components/layout/PageTransition/PageTransition";
 import { GlassPointer } from "@/components/ui/GlassPointer/GlassPointer";
 import {
@@ -23,12 +24,31 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-// The Figma serif is Bodoni 72 Oldstyle, an Apple system face that cannot be
-// shipped to the web. Bodoni Moda is the closest open face; it is a variable
-// font, so every weight the design asks for (400-700) comes from one file.
-const bodoniModa = Bodoni_Moda({
-  subsets: ["latin"],
-  variable: "--font-bodoni-moda",
+// The Figma serif: ITC Bodoni 72 Oldstyle, self-hosted under the studio's web
+// licence. The three faces were extracted from the licensed TrueType
+// Collection and converted to WOFF2 (browsers cannot read a .ttc). Book and
+// Bold carry every weight the design uses; nothing in between, so a 500 or 600
+// resolves to the nearest real face rather than a synthesised one.
+const bodoni72 = localFont({
+  src: [
+    {
+      path: "./fonts/bodoni-72-oldstyle-book.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/bodoni-72-oldstyle-book-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "./fonts/bodoni-72-oldstyle-bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-bodoni-72",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -82,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${bodoniModa.variable}`}
+      className={`${montserrat.variable} ${bodoni72.variable}`}
       data-scroll-behavior="smooth"
     >
       <body>
