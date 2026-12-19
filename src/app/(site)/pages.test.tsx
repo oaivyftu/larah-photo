@@ -289,6 +289,18 @@ describe("the other pages' metadata", () => {
     expect(metadata.description).toContain("Ontario");
   });
 
+  it("titles the work page by trade and city, not by a list of services", async () => {
+    resetAll({ getWorkProjects: [project("a")] });
+    const page = await import("./work/page");
+
+    const metadata = await page.generateMetadata();
+
+    // A hand-kept list of session types drifts from the published packages
+    // and pushes the title past what a results page shows; the snippet
+    // carries the detail instead.
+    expect(metadata.title).toBe("Photography Portfolio in Ontario");
+  });
+
   it("omits the work social image when nothing is published", async () => {
     resetAll({ getWorkProjects: [] });
     const page = await import("./work/page");

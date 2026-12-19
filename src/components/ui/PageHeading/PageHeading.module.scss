@@ -23,8 +23,11 @@
   padding-bottom: var(--page-heading-underline-gap);
 }
 
+/* The serif ships in Book and Bold only. On a phone the heading is weight 500,
+   which resolves to Book -- and must not be thickened into a fake medium. */
 .page-heading > span:last-child {
   font-family: var(--font-serif);
+  font-synthesis: none;
 }
 
 /* Figma's mobile title steps up to Medium with 135% leading. */

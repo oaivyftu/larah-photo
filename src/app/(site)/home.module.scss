@@ -176,7 +176,7 @@
 
 .manifesto__words span {
   display: block;
-  font-family: var(--font-serif);
+  font-family: var(--font-display-classic);
   font-size: var(--home-manifesto-size);
   letter-spacing: 0;
   line-height: var(--home-manifesto-leading);
@@ -425,6 +425,8 @@
     font-weight: var(--font-weight-bold);
     letter-spacing: 0;
     line-height: var(--line-height-body);
+    /* Figma's phone frames set the titles in title case, not capitals. */
+    text-transform: none;
   }
 
   .service-item__desc {

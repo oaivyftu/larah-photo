@@ -86,7 +86,11 @@
 
   /* Typography */
   --font-sans: var(--font-montserrat), Arial, Helvetica, sans-serif;
-  --font-serif: var(--font-bodoni-moda), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-bodoni-72), Georgia, "Times New Roman", serif;
+  /* The home manifesto's giant words. Figma sets them in Georgia, not the
+     Bodoni of every other serif on the site: a separate decision, so a
+     separate token rather than a second use of --font-serif. */
+  --font-display-classic: Georgia, "Times New Roman", serif;
 
   --font-size-2xs: 0.625rem;
   --font-size-xs: 0.75rem;
